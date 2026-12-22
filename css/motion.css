@@ -1,0 +1,53 @@
+/* Hero: rising panels, scroll drift */
+.hero { display: flex; position: relative; background: var(--bg); }
+.panel { flex: 1 1 0; min-width: 0; animation: rise 1.3s cubic-bezier(.77,0,.18,1) both; }
+.panel:nth-of-type(2) { animation-delay: .18s; }
+.panel:nth-of-type(3) { animation-delay: .36s; }
+.panel > img { translate: 0 var(--drift, 0px); }
+.panel::before { content: ""; position: absolute; inset: 0 0 45%; z-index: 1; pointer-events: none;
+  background: linear-gradient(#000a, transparent); }
+/* Hero photo change: the new photo opens upward through an arch */
+.panel > img { opacity: 1; visibility: hidden; transition: none; z-index: 0; }
+.panel > img.was { visibility: visible; transform: scale(1.07); z-index: 1; }
+.panel > img.on { visibility: visible; z-index: 2;
+  animation: arch 1.4s cubic-bezier(.76,0,.24,1) both, zoom 7s ease-out both; }
+.panel::before, .panel::after { z-index: 3; pointer-events: none; }
+.info { z-index: 4; }
+
+/* Thumbnails replace the dots; the bar under the active one is the timer */
+.ctl { flex-wrap: wrap; }
+.ctl .thumb { position: relative; width: 52px; height: 44px; min-width: 0; padding: 0; overflow: hidden;
+  background: center / cover; border: 1px solid #fff6; border-radius: 22px 22px 3px 3px; opacity: .65; }
+.ctl .thumb.on { opacity: 1; translate: 0 -5px; border-color: #fff; }
+.ctl .thumb.on::after { content: ""; position: absolute; left: 0; bottom: 0; height: 4px; width: 100%;
+  background: #fff; transform-origin: left; animation: fill var(--d, 4.5s) linear forwards; }
+.ctl.paused .thumb.on::after { animation: none; }
+@keyframes rise { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
+@keyframes fill { from { transform: scaleX(0); } }
+@keyframes arch { from { clip-path: inset(100% 18% 0 round 50% 50% 0 0); } to { clip-path: inset(0 0 0 round 0 0 0 0); } }
+@keyframes zoom { from { transform: scale(1.22); } to { transform: scale(1.07); } }
+
+/* Scroll carousel. Without JS or with reduced motion the slides simply stack. */
+.reel { padding: 0; }
+.slide { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: #1f1a17; }
+.slide img { width: 100%; height: 100%; object-fit: cover; }
+.live { height: 300vh; height: 300svh; } /* one screen per photo */
+.live .slide, .live .slide img { will-change: transform; }
+.live .slide::after { content: ""; position: absolute; inset: 0; background: #000; opacity: var(--dim, 0); pointer-events: none; }
+.live .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.live .slide { position: absolute; inset: 0; transform-origin: 50% 0;
+  box-shadow: 0 -20px 50px #0004; }
+.pips { display: none; }
+.live .pips { display: grid; gap: 4px; position: absolute; right: 14px; top: 50%; translate: 0 -50%; z-index: 5; }
+.pips button { width: 24px; height: 44px; border: 0; padding: 0; cursor: pointer;
+  background: linear-gradient(#fff6 0 0) center / 4px 34px no-repeat; }
+.pips button[aria-current="true"] { background-image: linear-gradient(#fff 0 0); background-size: 8px 40px; }
+
+@media (max-width: 900px) {
+  .hero { flex-direction: column; }
+  .panel { flex: none; }
+  }
+@media (prefers-reduced-motion: reduce) {
+  .panel, .panel { transition: none; }
+}
+

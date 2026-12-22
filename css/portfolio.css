@@ -1,0 +1,73 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+.filters button {
+  font: inherit;
+  background: none;
+  color: inherit;
+  border: 1px solid var(--clay);
+  padding: 8px 20px;
+  cursor: pointer;
+}
+.filters button.on {
+  background: var(--clay);
+  color: #fff;
+}
+.shot {
+  position: relative;
+  border: 0;
+  padding: 0;
+  cursor: zoom-in;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+}
+.shot[hidden] {
+  display: none;
+}
+.shot img,
+figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.shot span {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  background: var(--clay);
+  color: #fff;
+  padding: 8px 16px;
+  font:
+    0.85rem Barlow,
+    sans-serif;
+}
+.featured {
+  background: var(--sage);
+  color: #1f2726;
+}
+.featured h2 {
+  color: #fff;
+}
+figure img {
+  aspect-ratio: 3/4;
+}
+figcaption {
+  padding-top: 10px;
+  font-weight: 500;
+}
+dialog {
+  border: 0;
+  padding: 0;
+  background: none;
+  margin: auto;
+  max-width: 92vw;
+}
+dialog img {
+  max-height: 85vh;
+}
+dialog::backdrop {
+  background: #000c;
+}

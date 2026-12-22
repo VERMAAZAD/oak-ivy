@@ -1,0 +1,10 @@
+footer {
+  background: #1f1a17;
+  color: #dfe8e6;
+  text-align: center;
+  padding: 40px 20px;
+}
+footer img {
+  width: 220px;
+  margin: 0 auto 10px;
+}
